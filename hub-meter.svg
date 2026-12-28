@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-label="การ์ตูนเครื่องวัดคุณภาพน้ำ">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdebf7"/><stop offset="1" stop-color="#7fd3ea"/></linearGradient>
+    <linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd0ea"/><stop offset="1" stop-color="#0a8fb8"/></linearGradient>
+    <clipPath id="box"><rect x="110" y="130" width="430" height="380" rx="46"/></clipPath>
+    <clipPath id="cup"><path d="M598 300H802L786 526a18 18 0 0 1-18 16H632a18 18 0 0 1-18-16z"/></clipPath>
+  </defs>
+  <rect width="900" height="700" fill="url(#bg)"/>
+  <circle cx="330" cy="330" r="300" fill="#fff" opacity=".28"/>
+  <!-- หยดน้ำและฟอง -->
+  <g fill="#fff" opacity=".75">
+    <path d="M700 105c-13 22-26 34-26 51a26 26 0 0 0 52 0c0-17-13-29-26-51z"/>
+    <path d="M786 170c-8 13-15 20-15 30a15 15 0 0 0 30 0c0-10-7-17-15-30z"/>
+    <circle cx="610" cy="140" r="10"/><circle cx="84" cy="250" r="12"/><circle cx="66" cy="300" r="6"/>
+  </g>
+  <!-- โต๊ะ -->
+  <rect y="548" width="900" height="152" fill="#0a7696"/><rect y="548" width="900" height="14" fill="#2b9dbd"/>
+  <ellipse cx="325" cy="564" rx="235" ry="15" fill="#053f54" opacity=".45"/><ellipse cx="702" cy="562" rx="118" ry="11" fill="#053f54" opacity=".45"/>
+  <g stroke="#0b2b3a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ขา -->
+    <path d="M200 500v48h-34M450 500v48h34" fill="none" stroke-width="20"/>
+    <!-- แขนซ้าย โบกมือ -->
+    <path d="M112 360c-42 4-56-30-50-66" fill="none" stroke-width="18"/><circle cx="62" cy="286" r="17" fill="#e4f03c"/>
+    <!-- ตัวเครื่อง -->
+    <rect x="110" y="130" width="430" height="380" rx="46" fill="#fff"/>
+    <g clip-path="url(#box)" stroke="none"><path d="M500 130h40v380H110v-34h340a50 50 0 0 0 50-50z" fill="#cfe6ee"/></g>
+    <rect x="110" y="130" width="430" height="380" rx="46" fill="none"/>
+    <!-- จอ LCD -->
+    <rect x="150" y="168" width="350" height="162" rx="18" fill="#12313e"/>
+    <rect x="168" y="186" width="314" height="126" rx="8" fill="#1f6fe0" stroke="none"/>
+  </g>
+  <path d="M168 194a8 8 0 0 1 8-8h120l-60 126h-60a8 8 0 0 1-8-8z" fill="#fff" opacity=".1"/>
+  <g fill="#fff" font-family="ui-monospace,Menlo,Consolas,'Courier New',monospace" font-weight="700" font-size="30" xml:space="preserve">
+    <text x="188" y="224">pH  : 7.60</text><text x="188" y="260">TDS : 237 ppm</text><text x="188" y="296">Temp: 30.1 C</text>
+  </g>
+  <!-- หน้า -->
+  <g fill="#0b2b3a"><ellipse cx="205" cy="392" rx="17" ry="22"/><ellipse cx="325" cy="392" rx="17" ry="22"/></g>
+  <circle cx="211" cy="384" r="6" fill="#fff"/><circle cx="331" cy="384" r="6" fill="#fff"/>
+  <ellipse cx="170" cy="428" rx="19" ry="11" fill="#ff9d9d"/><ellipse cx="360" cy="428" rx="19" ry="11" fill="#ff9d9d"/>
+  <path d="M232 420q33 44 66 0z" fill="#c8383f" stroke="#0b2b3a" stroke-width="7" stroke-linejoin="round"/>
+  <!-- ปุ่มเขียว -->
+  <g stroke="#0b2b3a" stroke-width="8"><circle cx="445" cy="412" r="44" fill="#b9c9d0"/><circle cx="445" cy="408" r="30" fill="#1fae5c"/></g>
+  <path d="M427 400a20 20 0 0 1 20-12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+  <!-- แก้วน้ำ -->
+  <path d="M598 300H802L786 526a18 18 0 0 1-18 16H632a18 18 0 0 1-18-16z" fill="#fff" opacity=".5"/>
+  <g clip-path="url(#cup)"><path d="M590 382q28-14 55 0t55 0 55 0 55 0V550H590z" fill="url(#wa)" opacity=".85"/></g>
+  <!-- สายและหัววัด 3 หัว: pH, TDS, อุณหภูมิ -->
+  <g fill="none" stroke-width="9" stroke-linecap="round">
+    <path d="M544 210C610 170 652 200 652 312" stroke="#5b3a9e"/>
+    <path d="M544 240C640 190 702 220 702 318" stroke="#0b2b3a"/>
+    <path d="M544 270C650 215 752 240 752 318" stroke="#d8452f"/>
+  </g>
+  <g fill="#0b2b3a"><rect x="532" y="198" width="22" height="24" rx="5"/><rect x="532" y="228" width="22" height="24" rx="5"/><rect x="532" y="258" width="22" height="24" rx="5"/></g>
+  <g stroke="#0b2b3a" stroke-width="6" stroke-linejoin="round">
+    <rect x="638" y="306" width="28" height="122" rx="8" fill="#7c5cc4"/><circle cx="652" cy="440" r="15" fill="#dff6fc"/>
+    <path d="M695 426v34M709 426v34" stroke-linecap="round"/><rect x="687" y="312" width="30" height="116" rx="8" fill="#fff"/>
+    <rect x="744" y="312" width="16" height="142" rx="8" fill="#c5d2d8"/>
+  </g>
+  <g fill="#fff" opacity=".8"><circle cx="640" cy="500" r="7"/><circle cx="676" cy="482" r="5"/><circle cx="728" cy="506" r="8"/><circle cx="766" cy="488" r="5"/></g>
+  <path d="M598 300H802L786 526a18 18 0 0 1-18 16H632a18 18 0 0 1-18-16z" fill="none" stroke="#0b2b3a" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M622 330l10 150" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+</svg>
