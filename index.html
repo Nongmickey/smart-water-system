@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Smart Water System</title>
-<meta name="description" content="ตรวจคุณภาพน้ำพร้อม AI แปลผล และแบบสอบถามการใช้น้ำในโรงเรียน รวมไว้ในเว็บเดียว">
+<meta name="description" content="ตรวจคุณภาพน้ำพร้อม AI แปลผล ข้อมูลออนไลน์จากเครื่องวัด และแบบสอบถามการใช้น้ำในโรงเรียน รวมไว้ในเว็บเดียว">
 <meta name="theme-color" content="#075873">
 <meta property="og:title" content="Smart Water System">
 <meta property="og:description" content="ตรวจคุณภาพน้ำพร้อม AI แปลผล และแบบสอบถามการใช้น้ำในโรงเรียน">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hub.css?v=3">
+<link rel="stylesheet" href="hub.css?v=4">
 </head>
 <body>
 <!-- ไอคอนเมนู -->
@@ -28,6 +28,7 @@
     <symbol id="i-meter" viewBox="0 0 24 24"><path d="M12 3c-3 4.6-6.5 7.6-6.5 11.500a6.5 6.5 0 0 0 13 0C18.5 10.6 15 7.6 12 3zM8.8 15h1.700l1.2-2.6 1.5 4.4 1-1.800h1.2"/></symbol>
     <symbol id="i-survey" viewBox="0 0 24 24"><path d="M6 4h12v17H6zM9 2.800h6v2.600H9zM9 10.500l1.2 1.2 2-2.200M14.5 11H16M9 16l1.2 1.2 2-2.200M14.5 16.500H16"/></symbol>
     <symbol id="i-results" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/></symbol>
+    <symbol id="i-online" viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-5 3 3 5-7M15 7h3v3"/></symbol>
     <symbol id="i-guide" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.5 3.5 4.500v14c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-14C17 4.5 14 5 12 6.500zM12 6.500v14"/></symbol>
   </defs>
 </svg>
@@ -40,6 +41,7 @@
   <nav class="menu" aria-label="เมนูหลัก">
     <a href="#home"><svg aria-hidden="true"><use href="#i-home"/></svg><span>หน้าหลัก</span></a>
     <a href="#meter"><svg aria-hidden="true"><use href="#i-meter"/></svg><span>ตรวจน้ำ AI</span></a>
+    <a href="#online"><svg aria-hidden="true"><use href="#i-online"/></svg><span><span class="long">ข้อมูล</span>ออนไลน์</span></a>
     <a href="#survey"><svg aria-hidden="true"><use href="#i-survey"/></svg><span>แบบสอบถาม</span></a>
     <a href="#results"><svg aria-hidden="true"><use href="#i-results"/></svg><span>ผลสำรวจ</span></a>
     <a href="#guide"><svg aria-hidden="true"><use href="#i-guide"/></svg><span>วิธีใช้</span></a>
@@ -77,8 +79,11 @@
 
   <!-- ============ ระบบเดิม เปิดในกรอบ (โหลดเมื่อกดเมนูครั้งแรก) ============ -->
   <section class="view app" id="view-meter" aria-label="ตรวจน้ำ AI" hidden>
-    <p class="strip" id="meter-strip" hidden>หน้านี้ใส่ค่าเองได้ ถ้าจะรับค่าจากเครื่องวัดจริง <a href="#guide">ดูวิธีต่อเครื่อง</a></p>
+    <p class="strip" id="meter-strip" hidden>หน้านี้ใส่ค่าเองได้ ค่าจากเครื่องวัดจริงดูได้ที่ <a href="#online">ข้อมูลออนไลน์</a></p>
     <iframe data-src="/water-quality-meter/web/index.html" title="ระบบตรวจคุณภาพน้ำและ AI แปลผล" allow="geolocation; clipboard-write"></iframe>
+  </section>
+  <section class="view app" id="view-online" aria-label="ข้อมูลออนไลน์" hidden>
+    <iframe data-src="/water-quality-meter/online/index.html" title="ข้อมูลที่เครื่องวัดส่งขึ้นเว็บ"></iframe>
   </section>
   <section class="view app" id="view-survey" aria-label="แบบสอบถาม" hidden>
     <iframe data-src="/water-quality-meter/survey/index.html" title="แบบสอบถามความพึงพอใจในการใช้น้ำ" allow="autoplay"></iframe>
@@ -91,20 +96,20 @@
   <section class="view page" id="view-guide" aria-label="วิธีใช้" hidden>
     <div class="band">
       <h1>วิธีใช้เครื่องวัดน้ำ</h1>
-      <p class="lead">เครื่องวัดปล่อย WiFi ของตัวเอง ผลจากเครื่องจึงขึ้นที่หน้าเว็บในเครื่องวัด ไม่ใช่เว็บออนไลน์นี้ ทั้งสองหน้าใช้ AI แปลผลตัวเดียวกัน</p>
+      <p class="lead">เครื่องวัดส่งผลขึ้นอินเทอร์เน็ตผ่าน WiFi ผลจะเก็บไว้ถาวร และดูได้ที่เมนู <a href="#online">ข้อมูลออนไลน์</a> จากที่ไหนก็ได้</p>
       <ol class="steps">
-        <li><b>เปิดเครื่องวัด</b> รอจนจอแสดงค่า pH, TDS และอุณหภูมิ</li>
-        <li><b>ต่อ WiFi ของเครื่อง</b> ชื่อ <code>WaterMeter</code> รหัส <code>12345678</code> ถ้ามือถือเตือนว่าไม่มีอินเทอร์เน็ต ให้เลือกใช้ต่อ</li>
-        <li><b>เปิดหน้าเครื่องวัด</b> ที่ <a href="http://192.168.4.1" target="_blank" rel="noopener">http://192.168.4.1</a> แล้วพิมพ์สถานที่เก็บตัวอย่าง</li>
-        <li><b>จุ่มหัววัดลงในน้ำ</b> รอค่าบนจอนิ่งประมาณ 30 วินาที</li>
-        <li><b>กดปุ่มสีเขียว</b> ผลจาก AI จะขึ้นบนมือถือใน 1–2 วินาที</li>
-        <li><b>ล้างหัววัดด้วยน้ำสะอาด</b> ทุกครั้งก่อนวัดตัวอย่างถัดไป</li>
+        <li><b>เปิดเครื่องวัด</b> ยกหัววัด TDS ขึ้นจากน้ำตอนจอขึ้น Zeroing แล้วรอจนจอขึ้น WiFi connected</li>
+        <li><b>จุ่มหัววัดลงในน้ำ</b> ทั้ง pH, TDS และอุณหภูมิ</li>
+        <li><b>กดปุ่มสั้นๆ เพื่อวัด</b> ปุ่มแดงวัด pH ปุ่มเขียววัด TDS ถือหัววัดนิ่งๆ 10 วินาที เครื่องจะเอาค่าเฉลี่ย</li>
+        <li><b>กดปุ่มเขียวค้าง</b> 1.5 วินาที เพื่อส่งผล จอขึ้น Data sent OK!</li>
+        <li><b>เปิดเมนูข้อมูลออนไลน์</b> ผลใหม่จะขึ้นภายใน 15 วินาที พร้อมกราฟและตาราง</li>
+        <li><b>กดปุ่มแดงค้าง</b> เพื่อล้างค่า แล้วล้างหัววัดด้วยน้ำสะอาดก่อนวัดตัวอย่างถัดไป</li>
       </ol>
 
       <div class="two">
         <div>
-          <h2>ไม่มีเครื่องวัดอยู่ใกล้ตัว</h2>
-          <p>เปิดเมนู <a href="#meter">ตรวจน้ำ AI</a> ใส่ค่า pH, TDS และอุณหภูมิที่จดไว้ แล้วกดปุ่มเขียวจำลอง ค่าไหนไม่ได้วัดให้ติ๊ก “ไม่ได้วัด”</p>
+          <h2>อยากให้ AI แปลผล</h2>
+          <p>เปิดเมนู <a href="#meter">ตรวจน้ำ AI</a> ใส่ค่า pH, TDS และอุณหภูมิจากเมนูข้อมูลออนไลน์ แล้วกดปุ่มเขียวจำลอง AI จะให้คะแนนคุณภาพน้ำและคาดคะเนแหล่งน้ำ ค่าไหนไม่ได้วัดให้ติ๊ก “ไม่ได้วัด”</p>
         </div>
         <div>
           <h2>ผลของ AI เชื่อได้แค่ไหน</h2>
@@ -116,6 +121,6 @@
 </main>
 
 <script src="/water-quality-meter/survey/questions.js"></script>
-<script src="hub.js?v=2"></script>
+<script src="hub.js?v=4"></script>
 </body>
 </html>

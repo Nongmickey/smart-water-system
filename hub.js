@@ -1,6 +1,6 @@
 /* Smart Water System · สลับเมนู และเติมข้อมูลหน้าหลัก */
 {
-  const NAMES = { home: "หน้าหลัก", meter: "ตรวจน้ำ AI", survey: "แบบสอบถาม", results: "ผลสำรวจ", guide: "วิธีใช้" };
+  const NAMES = { home: "หน้าหลัก", meter: "ตรวจน้ำ AI", online: "ข้อมูลออนไลน์", survey: "แบบสอบถาม", results: "ผลสำรวจ", guide: "วิธีใช้" };
   const $ = (s) => document.querySelector(s);
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
